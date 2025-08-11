@@ -1,0 +1,55 @@
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: black;
+    margin: 0; /* Rimuove il margine predefinito del body */
+}
+
+.gameMap {
+    display: grid;
+    grid-template-columns: repeat(10, 40px); /* 10 colonne di 40px ciascuna */
+    grid-template-rows: repeat(10, 40px); /* 10 righe di 40px ciascuna */
+    gap: 2px;
+}
+
+.cell {
+    width: 40px;
+    height: 40px;
+    background-color: black; /* Colore di sfondo predefinito */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative; /* Per gestire gli elementi interni */
+}
+
+.wall {
+    background-color: darkblue; /* Colore dei muri */
+}
+
+.point {
+    background-color: transparent; /* Colore dei punti */
+}
+
+.point::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    background-color: yellow; /* Palline che Palman mangia */
+    border-radius: 50%;
+}
+
+.palman {
+    width: 30px;
+    height: 30px;
+    background-color: yellow; /* Colore di Palman */
+    border-radius: 50%; /* Per renderlo rotondo */
+}
+
+.ghost {
+    width: 30px;
+    height: 30px;
+    background-color: red;
+    border-radius: 50%;
+}
